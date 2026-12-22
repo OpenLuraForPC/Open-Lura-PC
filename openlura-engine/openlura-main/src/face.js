@@ -100,11 +100,41 @@ const CLIPS = {
 
 /* Эмоции: цели параметров + взгляд + моргание + замах + «физика» + фоновый мотив + слово для табло.
  * Слегка преувеличенные — как у мультяшного персонажа: лицо должно читаться с одного взгляда. */
+// Спонтанні дрібні настрої, коли Лура сама собі: поглядає навколо, усміхається, замислюється.
+const AMBIENT = ["inquisitive", "daydream", "mischievous", "content", "cheerful", "hopeful", "curious", "wink", "dreamy", "giggle", "sheepish", "teasing"];
 export const EMOTIONS = {
   calm: { label: "Спокойна", word: "СПОКОЙНА", p: {}, gaze: "idle" },
   warm: { label: "Тепло", word: "ТЕПЛО", gaze: "idle", intro: "crouch", physics: { k: 0.9, z: 0.04 },
     p: { et: 126, eb: 106, mw: 74, mct: 31, mcb: 31, blush: 0.6, aura: 0.5, lashCurl: 0.25, lash: 4, tilt: -3,
       sway: 0.45 } },
+  // ── нові емоції: тонші відтінки, щоб Лура виглядала живішою ──
+  content: { label: "Довольна", word: "ДОВОЛЬНА", gaze: "idle", physics: { k: 0.85, z: 0.05 },
+    p: { et: 118, eb: -50, mw: 58, mct: 26, mcb: 34, blush: 0.12, aura: 0.5, tilt: -2, sway: 0.4, lash: 4 } },
+  cheerful: { label: "Бодрая", word: "БОДРАЯ", gaze: "idle", intro: "crouch", physics: { k: 1, z: -0.05 },
+    p: { et: 132, eb: 86, mw: 80, mct: 30, mcb: 42, mfill: 0.1, aura: 0.62, lash: 8, bounce: 0.3, bounceHz: 1.2 } },
+  hopeful: { label: "С надеждой", word: "НАДЕЖДА", gaze: "center", intro: "lean",
+    p: { ew: 118, et: 142, eb: 128, mw: 42, mct: 14, mcb: 20, tilt: -5, sparkle: 0.55, aura: 0.55, lash: 10, hy: -6 } },
+  amazed: { label: "Поражена", word: "ВАУ", gaze: "center", kick: 1.2, intro: "gasp", physics: { k: 1.1, z: -0.06 },
+    p: { ew: 122, et: 154, eb: 152, mw: 36, mct: -2, mcb: 36, mround: 0.8, sparkle: 0.9, aura: 0.75, scale: 1.03, lash: 14 } },
+  touched: { label: "Растрогана", word: "ТРОНУТА", gaze: "center", intro: "crouch",
+    p: { ew: 116, et: 118, eb: 110, mw: 48, mct: 20, mcb: 26, blush: 0.4, hearts: 0.3, sparkle: 1, tears: 0.3, aura: 0.6, tilt: -3 } },
+  flirty: { label: "Кокетничает", word: "КОКЕТКА", gaze: "side", intro: "lean",
+    p: { lt: 0.66, lb: 0.8, mskew: 12, mw: 66, mct: 26, mcb: 38, blush: 0.5, tilt: 6, hearts: 0.2, lashL: 10, sparkle: 0.3 } },
+  grateful: { label: "Благодарна", word: "СПАСИБО", gaze: "center", intro: "crouch",
+    p: { et: 122, eb: 100, mw: 60, mct: 26, mcb: 34, blush: 0.45, hearts: 0.3, tilt: -4, aura: 0.6, sway: 0.4 } },
+  nervous: { label: "Нервничает", word: "НЕРВЫ", gaze: "darting", blink: 1.4, physics: { k: 1.2, z: -0.03 },
+    p: { ew: 102, et: 146, eb: 146, mw: 44, mct: -2, mcb: 10, mwave: 5, mfreq: 3, sweat: 0.8, tremble: 0.35, lash: 14, aura: 0.3 } },
+  yearning: { label: "Скучает по тебе", word: "СКУЧАЮ", gaze: "sidedown", blink: 0.7, blinkSpeed: 0.7, physics: { k: 0.75, z: 0.08 },
+    p: { et: 112, eb: 112, mw: 44, mct: 8, mcb: 16, tilt: -6, hy: 6, hearts: 0.15, blush: 0.3, aura: 0.3, sway: 0.3 } },
+  sassy: { label: "Дерзкая", word: "ДЕРЗКАЯ", gaze: "side", intro: "puff",
+    p: { lt: 0.72, rt: 1.08, eb: 100, mskew: 14, mw: 70, mct: 22, mcb: 36, tilt: -7, hy: -8, lash: 12, sparkle: 0.2 } },
+  teasing: { label: "Дразнится", word: "ДРАЗНИТСЯ", gaze: "center", intro: "lean", physics: { k: 1.05, z: -0.06 },
+    p: { rt: 0.92, rb: -0.86, mw: 60, mct: 20, mcb: 34, mtongue: 1, mtx: -0.5, tilt: 6, blush: 0.3, sparkle: 0.3, lashR: 10 } },
+  sheepish: { label: "Смущённо улыбается", word: "НЕЛОВКО", gaze: "sidedown", intro: "lean",
+    p: { et: 116, eb: 112, mw: 50, mct: 18, mcb: 22, mskew: -8, blush: 0.85, sweat: 0.35, tilt: 5, lash: 6 } },
+  smile: { label: "Улыбка", word: "УЛЫБКА", gaze: "idle", physics: { k: 0.9, z: 0.04 },
+    p: { et: 126, eb: 106, mw: 74, mct: 31, mcb: 31, blush: 0, cheek: 0, aura: 0.45, lashCurl: 0.25, lash: 4,
+      sway: 0.3 } },
   happy: { label: "Счастлива", word: "СЧАСТЛИВА", gaze: "idle", intro: "crouch", physics: { k: 1, z: -0.06 },
     p: { et: 134, eb: 58, mw: 82, mct: 30, mcb: 46, mfill: 0.15, aura: 0.62, lash: 8, blush: 0.35, bounce: 0.35,
       bounceHz: 1.4 } },
@@ -455,6 +485,8 @@ export class Face {
     this.thinkDots = 0;
     this.talk = 0;
     this.speech = []; // очередь слогов
+    this.ext = 0; // рівень рота від реального звуку (0..1)
+    this.extT = 0; // скільки ще вважати зовнішній рівень «живим», с
     this.speechT = 0;
     this.vis = { open: 0, wide: 1, round: 0, vo: 0, vw: 0, vr: 0 };
     this.clips = []; // активные жесты
@@ -630,6 +662,15 @@ export class Face {
       const k = 3000 / total;
       for (const s of this.speech) s.ms = Math.max(22, s.ms * k);
     }
+    this.poke();
+  }
+
+  /** Рот за реальним звуком: level 0..1 шлють ~30 разів/с; -1 — кінець (далі знову за текстом). */
+  mouth(level) {
+    if (level < 0) { this.ext = 0; this.extT = 0; return; }
+    this.ext = clamp(level, 0, 1);
+    this.extT = 0.2;
+    if (this.speech.length) this.speech.length = 0; // текстовий рот не заважає живому звуку
     this.poke();
   }
 
@@ -955,9 +996,9 @@ export class Face {
     if (this.reactTimer > 0 || this.mode) return;
     if (this.touchMood) return;
     if (this.idle > this.nextExplore && this.idle < 480) {
-      this.nextExplore = this.idle + rand(25, 50);
+      this.nextExplore = this.idle + rand(12, 26);          // частіше «живі» мікрореакції, коли ніхто не чіпає
       this.lookAt(rand(-1, 1), rand(-0.7, 1), 3);
-      this.react(["inquisitive", "daydream", "mischievous"][Math.floor(Math.random() * 3)], 2800);
+      this.react(AMBIENT[Math.floor(Math.random() * AMBIENT.length)], rand(1800, 3200), 0.6);
     }
     if (this.idle > 600 && this.idleMood !== "sleepy") {
       this.idleMood = "sleepy";
@@ -975,7 +1016,11 @@ export class Face {
   /** Рот проговаривает очередь слогов; формы плавно перетекают (быстрые пружины). */
   updateSpeech(dt) {
     let goal = VISEME.rest;
-    if (this.speech.length) {
+    if (this.extT > 0) { // рот синхронно зі звуком озвучення
+      this.extT -= dt;
+      const L = this.ext, w = Math.sin(this.time * 9.1), r = Math.sin(this.time * 5.3);
+      goal = { open: L, wide: clamp(1.1 - 0.5 * L + 0.1 * w * L, 0.45, 1.2), round: clamp(L * (0.15 + 0.4 * (0.5 + 0.5 * r)), 0, 1) };
+    } else if (this.speech.length) {
       this.speechT += dt * 1000;
       while (this.speech.length && this.speechT >= this.speech[0].ms) {
         this.speechT -= this.speech[0].ms;
@@ -1023,8 +1068,9 @@ export class Face {
     if (g.follow > 0) {
       g.follow -= dt;
     } else if (this.mode === "listen") {
+      // слухає: дивиться на співрозмовника, трохи вниз до поля вводу (не в підлогу)
       g.tx += (0 - g.tx) * Math.min(1, dt * 0.6);
-      g.ty = 0.92;
+      g.ty = 0.3;
     } else if (this.mode === "think" && t >= g.next) {
       this.gazeTo(g.tx > 0 ? rand(-0.65, -0.4) : rand(0.4, 0.65), rand(-0.85, -0.6));
       g.next = t + rand(1.1, 2.2);
@@ -1190,9 +1236,8 @@ export class Face {
     const blinkL = this.blinkAmount(0);
     const blinkR = this.blinkAmount(1);
     const m = clamp(this.modeAmt, -0.2, 1.2);
-    if (this.mode === "think" || (!this.mode && this.lastMode === "think")) {
-      tilt -= m * 6;
-      hy -= m * 5;
+    if (this.mode === "think" || (!this.mode && this.lastMode === "think") || this.mode === "listen" || (!this.mode && this.lastMode === "listen")) {
+      // «думає» / «слухає»: лише погляд і крапки — обличчя лишається базовою усмішкою, без нахилу та зсуву рота
     } else {
       tilt += m * 4;
       hy += m * 7;
@@ -1300,7 +1345,7 @@ export class Face {
     const top = [];
     const bot = [];
     const think = this.mode === "think" ? clamp(this.modeAmt, 0, 1) : 0;
-    const mx = MOUTH.x + x.mdx + gaze.x * 6 + think * 12;
+    const mx = MOUTH.x + x.mdx + gaze.x * 6;
     const my = MOUTH.y + x.mdy + gaze.y * 4;
     const wobble = REDUCED ? 0 : t * 2.4;
     // говорит: форма гласной — ширина, раскрытие, округлость
@@ -1319,7 +1364,7 @@ export class Face {
       const wave = x.mwave * Math.sin(u * Math.PI * x.mfreq + wobble);
       const skew = x.mskew * u * 0.5;
       const px = mx + u * width;
-      const thinkSkew = think * 10 * u;
+      const thinkSkew = 0;
       // «ω»: две дужки вниз, середина вверх
       const catY = cat * 16 * Math.abs(Math.sin(Math.PI * u)) - cat * 6;
       const curve = 1 - cat * 0.75;
@@ -1586,15 +1631,30 @@ Face.running = false;
 Face.start = function start() {
   if (Face.running) return;
   Face.running = true;
-  let last = performance.now();
+  let last = performance.now(), acc = 0;
+  // Коли обличчя «спокійне» (ніхто не говорить, нічого не відбувається кілька секунд), крутимо його ~20 к/с замість 60:
+  // кожен кадр SVG — це перемальовування прозорого вікна, тому саме тут було основне навантаження.
+  const calm = (f) => f.idle > 2.5 && !f.speech.length && !(f.extT > 0) && !(f.reactTimer > 0) && !f.pending;
   const loop = (now) => {
-    const dt = Math.min(0.033, Math.max(0.001, (now - last) / 1000));
+    acc += (now - last) / 1000;
     last = now;
+    if (!document.hidden) {
+      let allCalm = true;
+      for (const face of Face.all) if (!face.paused && !calm(face)) { allCalm = false; break; }
+      // Плавність важливіша за економію: у спокої теж малюємо кожен кадр (раніше ~20 к/с давало «ступінчасте» дихання й моргання).
+      if (allCalm && acc < 0.0) { requestAnimationFrame(loop); return; }
+    }
+    // Фізика обличчя — явні пружини: великий крок робить їх нестабільними (частини «розлітались» і лице зникало).
+    // Тому довгий проміжок розбиваємо на кроки ≤ 1/60 с, а промальовка лишається однією на кадр.
+    const total = Math.min(0.12, Math.max(0.001, acc));
+    acc = 0;
+    const n = Math.max(1, Math.ceil(total / 0.0167));
+    const dt = total / n;
     let alive = 0;
     if (!document.hidden) {
       for (const face of Face.all) {
         if (face.paused) continue;
-        face.step(dt);
+        for (let i = 0; i < n; i++) face.step(dt);
         alive += 1;
       }
     }

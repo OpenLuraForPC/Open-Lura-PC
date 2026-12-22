@@ -1,0 +1,31 @@
+{
+  "id": "image-generation",
+  "name": {
+    "uk": "Генерація зображень",
+    "ru": "Генерация изображений",
+    "en": "Image generation"
+  },
+  "description": {
+    "uk": "Лура сама малює картинки за твоїм проханням: через API (OpenAI-сумісний) або через локальний ComfyUI. Для ComfyUI промт пишеться англійською автоматично.",
+    "ru": "Лура сама рисует картинки по твоей просьбе: через API (OpenAI-совместимый) или локальный ComfyUI. Для ComfyUI промпт пишется на английском автоматически.",
+    "en": "Lura draws images on request: via an OpenAI-compatible API or a local ComfyUI. For ComfyUI the prompt is written in English automatically."
+  },
+  "version": "1.0",
+  "api_version": 2,
+  "entrypoint": "main.py",
+  "permissions": [
+    "ui",
+    "tools",
+    "network",
+    "storage",
+    "chat",
+    "model"
+  ],
+  "mode": "auto",
+  "command": "image",
+  "command_help": {
+    "uk": "/image опис картинки",
+    "ru": "/image описание картинки",
+    "en": "/image picture description"
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "ai_file_agent.py": {
+    "mtime": 1796667624.0,
+    "seen": 1797180203.8822732,
+    "ast_hash": "9414a29f1b83070fa2c13155380cc9aa",
+    "semantic_hash": ""
+  },
+  "code_agent.py": {
+    "mtime": 1796667624.0,
+    "seen": 1797180203.8822784,
+    "ast_hash": "7a1f053aa0a4c0e88c7be5465e5b48a6",
+    "semantic_hash": ""
+  },
+  "diag_startup.py": {
+    "mtime": 1796667624.0,
+    "seen": 1797180203.8822803,
+    "ast_hash": "f150bd648b61e088c59200bb4dfaed66",
+    "semantic_hash": ""
+  },
+  "document_agent.py": {
+    "mtime": 1796667625.0,
+    "seen": 1797180203.8822818,
+    "ast_hash": "43e2db9f4b44d16e3b7f7f4607fb81bc",
+    "semantic_hash": ""
+  },
+  "lura-1_1.py": {
+    "mtime": 1796667625.0,
+    "seen": 1797180203.8822825,
+    "ast_hash": "440db4219a262d6bc7b14e80ffe45342",
+    "semantic_hash": ""
+  },
+  "lura3.py": {
+    "mtime": 1796667625.0,
+    "seen": 1797180203.8822832,
+    "ast_hash": "61c5a2f54182c8afd230e65b1f7caf8b",
+    "semantic_hash": ""
+  },
+  "lura_ai.py": {
+    "mtime": 1796667625.0,
+    "seen": 1797180203.882284,
+    "ast_hash": "a9543bfda2dd6617666bf9d208f6d92f",
+    "semantic_hash": ""
+  },
+  "lura_nodes.py": {
+    "mtime": 1796667625.0,
+    "seen": 1797180203.882285,
+    "ast_hash": "15e6e5d43bb2a717c64abdea34fbf909",
+    "semantic_hash": ""
+  },
+  "lura_skills/examples/hello_skill/main.py": {
+    "mtime": 1796667603.0,
+    "seen": 1797180203.8822858,
+    "ast_hash": "929b520547c355a3c2366da3b9784e84",
+    "semantic_hash": ""
+  },
+  "lura_skills/examples/hello_skill/manifest.json": {
+    "mtime": 1796667603.0,
+    "seen": 1797180203.8822865,
+    "ast_hash": "e4e024c4d90509e0b325ea28cf68e1d5",
+    "semantic_hash": ""
+  },
+  "lura_skills/image-generation/main.py": {
+    "mtime": 1796667604.0,
+    "seen": 1797180203.8822873,
+    "ast_hash": "869405b6c2a11fbfc02bc455162630a7",
+    "semantic_hash": ""
+  },
+  "lura_skills/image-generation/manifest.json": {
+    "mtime": 1796667604.0,
+    "seen": 1797180203.8822885,
+    "ast_hash": "3fc5237200490b70501c13321f60c2c5",
+    "semantic_hash": ""
+  },
+  "lura_skills/telegram-control/main.py": {
+    "mtime": 1796667603.0,
+    "seen": 1797180203.8822892,
+    "ast_hash": "4e2ce7bfb988831e4d3d7ce6ddeb668f",
+    "semantic_hash": ""
+  },
+  "lura_skills/telegram-control/manifest.json": {
+    "mtime": 1796667603.0,
+    "seen": 1797180203.88229,
+    "ast_hash": "b10aedccfdc207d95c23f36cf59d95aa",
+    "semantic_hash": ""
+  },
+  "lura_skills/translator/manifest.json": {
+    "mtime": 1796667603.0,
+    "seen": 1797180203.8822906,
+    "ast_hash": "15dc738e229cd9aedf6b7039b283c020",
+    "semantic_hash": ""
+  },
+  "lura_v3/__init__.py": {
+    "mtime": 1796667621.0,
+    "seen": 1797180203.8822916,
+    "ast_hash": "a481bb55e6a867e42fd5d982bd536b61",
+    "semantic_hash": ""
+  },
+  "lura_v3/agent_view.py": {
+    "mtime": 1796667621.0,
+    "seen": 1797180203.8822923,
+    "ast_hash": "aaebb4f9f802bd17bfa00fc8919d817f",
+    "semantic_hash": ""
+  },
+  "lura_v3/browser_control.py": {
+    "mtime": 1796667621.0,
+    "seen": 1797180203.882293,
+    "ast_hash": "d0aab23bbd9e323307a684ff7da65a3f",
+    "semantic_hash": ""
+  },
+  "lura_v3/calculator.py": {
+    "mtime": 1796667621.0,
+    "seen": 1797180203.8822937,
+    "ast_hash": "4db4b24f72b2a6c198c99405e8304b52",
+    "semantic_hash": ""
+  },
+  "lura_v3/chat_memory.py": {
+    "mtime": 1796667621.0,
+    "seen": 1797180203.8822944,
+    "ast_hash": "0304ba60ef98e556ae4237072304b880",
+    "semantic_hash": ""
+  },
+  "lura_v3/computer_control.py": {
+    "mtime": 1796667622.0,
+    "seen": 1797180203.8822954,
+    "ast_hash": "50c2480cb244a9084c8938283b10b6b3",
+    "semantic_hash": ""
+  },
+  "lura_v3/extensions.py": {
+    "mtime": 1796667620.0,
+    "seen": 1797180203.8822958,
+    "ast_hash": "21c50209cca09498b1c9cb5e0c10c437",
+    "semantic_hash": ""
+  },
+  "lura_v3/google_gemini.py": {
+    "mtime": 1796667604.0,
+    "seen": 1797180203.8822968,
+    "ast_hash": "16d13acd22caa114d3b58253a6bdb79b",
+    "semantic_hash": ""
+  },
+  "lura_v3/hotkeys.py": {
+    "mtime": 1796667621.0,
+    "seen": 1797180203.8822975,
+    "ast_hash": "a11e251e193cf3f0a9fa65e5f8f764b5",
+    "semantic_hash": ""
+  },
+  "lura_v3/i18n.py": {
+    "mtime": 1796667620.0,
+    "seen": 1797180203.8822985,
+    "ast_hash": "aba9433d0d134ea403aef8703064dff8",
+    "semantic_hash": ""
+  },
+  "lura_v3/lipsync.py": {
+    "mtime": 1796667622.0,
+    "seen": 1797180203.8822992,
+    "ast_hash": "d5f057ee792e573adb4aaa6ee36840ae",
+    "semantic_hash": ""
+  },
+  "lura_v3/media_control.py": {
+    "mtime": 1796667622.0,
+    "seen": 1797180203.8822997,
+    "ast_hash": "10f4d938eb86c9f145eb5d8ccde11075",
+    "semantic_hash": ""
+  },
+  "lura_v3/music.py": {
+    "mtime": 1796667621.0,
+    "seen": 1797180203.8823006,
+    "ast_hash": "754e5c76d290195dc2d528d811d8965c",
+    "semantic_hash": ""
+  },
+  "lura_v3/plugins.py": {
+    "mtime": 1796667620.0,
+    "seen": 1797180203.882301,
+    "ast_hash": "b8967e5f031de5b80ce2ea062d393367",
+    "semantic_hash": ""
+  },
+  "lura_v3/studio.py": {
+    "mtime": 1796667621.0,
+    "seen": 1797180203.882302,
+    "ast_hash": "451cc81f0886652392bc6f31bcf5c9be",
+    "semantic_hash": ""
+  },
+  "lura_v3/ui_translations.py": {
+    "mtime": 1796667621.0,
+    "seen": 1797180203.8823028,
+    "ast_hash": "076803da6c49bf42de7f55c8a4646357",
+    "semantic_hash": ""
+  },
+  "lura_v3/vision_models.py": {
+    "mtime": 1796667604.0,
+    "seen": 1797180203.8823035,
+    "ast_hash": "e802a6f2162cf1714db2a3d914c3d10a",
+    "semantic_hash": ""
+  },
+  "lura_v3/voice.py": {
+    "mtime": 1796667621.0,
+    "seen": 1797180203.882304,
+    "ast_hash": "5c0ea12e3f0ab9893de5148a1e6650c5",
+    "semantic_hash": ""
+  },
+  "lura_v3/voice_commands.py": {
+    "mtime": 1796667621.0,
+    "seen": 1797180203.882305,
+    "ast_hash": "c88b6a7fe6895da0cc0574e8c858d0ac",
+    "semantic_hash": ""
+  },
+  "openlura-engine/openlura-main/src/face.css": {
+    "mtime": 1796667622.0,
+    "seen": 1797180203.8823056,
+    "ast_hash": "55431aff20c68cdfe356dbc6e78b49cd",
+    "semantic_hash": ""
+  },
+  "openlura-engine/openlura-main/src/face.js": {
+    "mtime": 1796667622.0,
+    "seen": 1797180203.8823063,
+    "ast_hash": "46795e61cc7c478974d17024e37dc0e9",
+    "semantic_hash": ""
+  },
+  "prompts.json": {
+    "mtime": 1796667625.0,
+    "seen": 1797180203.882307,
+    "ast_hash": "b74f9ffd9e5b9c995dd1f6dfac9214de",
+    "semantic_hash": ""
+  },
+  "selftest.py": {
+    "mtime": 1796667626.0,
+    "seen": 1797180203.8823078,
+    "ast_hash": "ce42cfcd16ae973bda2c8f267050f825",
+    "semantic_hash": ""
+  },
+  "ARCHITECTURE.md": {
+    "mtime": 1796667624.0,
+    "seen": 1797180203.8823087,
+    "ast_hash": "f32623449a83ab6e5a0c068373628c3a",
+    "semantic_hash": ""
+  },
+  "CHANGES.md": {
+    "mtime": 1796667624.0,
+    "seen": 1797180203.8823094,
+    "ast_hash": "169220389df096ad655a4f5d127554f7",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796667625.0,
+    "seen": 1797180203.8823102,
+    "ast_hash": "b6607a341436ac01024fb643457dc96f",
+    "semantic_hash": ""
+  },
+  "SKILLS.md": {
+    "mtime": 1796667626.0,
+    "seen": 1797180203.8823109,
+    "ast_hash": "2ac32ffb39afe7e941d2fc95ec70922b",
+    "semantic_hash": ""
+  },
+  "STATUS.md": {
+    "mtime": 1796667626.0,
+    "seen": 1797180203.8823116,
+    "ast_hash": "84a6ef5607f068d91dd9e87338c96ee3",
+    "semantic_hash": ""
+  },
+  "V3.0.md": {
+    "mtime": 1796667626.0,
+    "seen": 1797180203.882314,
+    "ast_hash": "05cb8957b35691865a6033e3af41034d",
+    "semantic_hash": ""
+  },
+  "lura_skills/README.md": {
+    "mtime": 1796667603.0,
+    "seen": 1797180203.8823147,
+    "ast_hash": "ecf382615fee742544a0adc3ef605eb3",
+    "semantic_hash": ""
+  },
+  "lura_skills/telegram-control/README.md": {
+    "mtime": 1796667603.0,
+    "seen": 1797180203.8823156,
+    "ast_hash": "ecf382615fee742544a0adc3ef605eb3",
+    "semantic_hash": ""
+  },
+  "lura_skills/translator/SKILL.md": {
+    "mtime": 1796667603.0,
+    "seen": 1797180203.8823166,
+    "ast_hash": "cb387da1e7a174c5b44df57b5b250734",
+    "semantic_hash": ""
+  },
+  "openlura-engine/openlura-main/NOTICE.md": {
+    "mtime": 1796667622.0,
+    "seen": 1797180203.8823173,
+    "ast_hash": "a316cee538aa1a449e686ed02c19e24d",
+    "semantic_hash": ""
+  },
+  "openlura-engine/openlura-main/README.md": {
+    "mtime": 1796667622.0,
+    "seen": 1797180203.882318,
+    "ast_hash": "cfb731ca38461b8f876763537baa20cb",
+    "semantic_hash": ""
+  },
+  "openlura-engine/openlura-main/face-widget.html": {
+    "mtime": 1796667622.0,
+    "seen": 1797180203.8823187,
+    "ast_hash": "e16a6b59618878c6540523eb4e30dd9e",
+    "semantic_hash": ""
+  },
+  "requirements-skills.txt": {
+    "mtime": 1796667625.0,
+    "seen": 1797180203.8823197,
+    "ast_hash": "668ba09d784d22d6f68fcb43454efc0a",
+    "semantic_hash": ""
+  },
+  "requirements-v3.txt": {
+    "mtime": 1796667625.0,
+    "seen": 1797180203.8823204,
+    "ast_hash": "725af12c291d4016ce4dfd4560f70ad1",
+    "semantic_hash": ""
+  },
+  "requirements-voice.txt": {
+    "mtime": 1796667625.0,
+    "seen": 1797180203.882321,
+    "ast_hash": "f8ed008c863e568ad1ceb27297ec8979",
+    "semantic_hash": ""
+  },
+  "requirements.txt": {
+    "mtime": 1796667625.0,
+    "seen": 1797180203.8823216,
+    "ast_hash": "a82828de18c60e297b409fa87e438d6d",
+    "semantic_hash": ""
+  }
+}

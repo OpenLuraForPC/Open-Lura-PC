@@ -1,0 +1,8 @@
+{
+  "id": "hello-skill",
+  "name": {"uk": "Мій перший скіл", "ru": "Мой первый скилл", "en": "My first skill"},
+  "description": {"uk": "Приклад панелі з полем вводу та кнопкою.", "ru": "Пример панели с полем ввода и кнопкой.", "en": "An example panel with an input and a button."},
+  "api_version": 1,
+  "entrypoint": "main.py",
+  "permissions": ["ui", "storage"]
+}

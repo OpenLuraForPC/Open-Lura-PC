@@ -19,7 +19,7 @@
   <script type="module">
     import { Face } from "./src/face.js";
     const host = document.getElementById("stage");
-    const face = new Face(host, { idle: true, particles: true, viewBox: "88 118 824 430" });
+    const face = new Face(host, { idle: true, particles: true, viewBox: "88 96 824 460" });
     let paletteAnimation = 0;
     face.attach(host);
     window.luraSetEmotion = (name, intensity = 0.82, duration = 4200) => {
@@ -27,9 +27,25 @@
       if (duration > 0) face.react(name, duration, intensity);
       else face.setEmotion(name, { intensity });
     };
-    window.luraSetThinking = on => face.think(Boolean(on));
-    window.luraSetListening = on => face.listen(Boolean(on));
+    // Режими «думає» / «слухає» / «ніч» (кружечок) живуть разом: пріоритет think > listen > night.
+    // Раніше luraSetCompact() безумовно ставив режим "" і скидав «думає» посеред відповіді.
+    const want = { think: false, listen: false, night: false };
+    const applyMode = () => face.setMode(want.think ? "think" : want.listen ? "listen" : want.night ? "night" : "");
+    window.luraSetThinking = on => { want.think = Boolean(on); applyMode(); };
+    window.luraSetListening = on => { want.listen = Boolean(on); applyMode(); };
     window.luraSpeak = text => face.speak(String(text || ""));
+    window.luraMouth = level => { try { face.mouth(Number(level)); } catch (e) {} };
+    // ── дотики (жести розпізнає Python, тут лише відповідь мордашки — як на телефоні)
+    window.luraLook = (x, y, hold = 1.4) => { try { face.lookAt(x, y, hold); } catch (e) {} };
+    window.luraTap = (nx, ny) => { try { face.tap({ x: 500 + (nx - 0.5) * 760, y: 326 + (ny - 0.5) * 420 }); } catch (e) {} };
+    window.luraPet = on => {
+      try {
+        if (on) { face.react("cozy", 60000, 1); face.target.hearts = 0.6; face.target.tilt = face.gaze.x * 8; face.target.hx = face.gaze.x * 18; }
+        else { face.reactTimer = 0.01; face.react("happy", 1400); }
+      } catch (e) {}
+    };
+    window.luraSeq = list => { try { face.reactSeq(list); } catch (e) {} };
+    window.luraReact = (name, ms = 1600, k = 0.9) => { try { face.react(name, ms, k); } catch (e) {} };
     window.luraSetPalette = (glow, blush, ink) => {
       const startGlow = getComputedStyle(host).getPropertyValue("--glow").trim() || "#df6b9b";
       const startBlush = getComputedStyle(host).getPropertyValue("--blush").trim() || "#ff9dc0";
@@ -50,8 +66,8 @@
     };
     window.luraSetCompact = (compact, orb = false) => {
       host.style.transform = compact ? (orb ? "scale(.23)" : "scale(.28)") : "scale(1)";
-      if (compact && orb) face.setMode("night");
-      else face.setMode("");
+      want.night = Boolean(compact && orb);
+      applyMode();
     };
     window.luraReady = true;
   </script>

@@ -1,0 +1,31 @@
+{
+  "id": "telegram-control",
+  "name": {
+    "uk": "Telegram (керування акаунтом)",
+    "ru": "Telegram (управление аккаунтом)",
+    "en": "Telegram (account control)"
+  },
+  "description": {
+    "uk": "Дає Лурі доступ до твого Telegram: вона читає чати, пише, надсилає файли — без окремого вікна й кнопок. Вхід у налаштуваннях плагіна (api_id / api_hash з my.telegram.org). Потрібно: pip install telethon",
+    "ru": "Даёт Луре доступ к твоему Telegram: она читает чаты, пишет, отправляет файлы — без отдельного окна и кнопок. Вход в настройках плагина (api_id / api_hash с my.telegram.org). Нужно: pip install telethon",
+    "en": "Gives Lura access to your Telegram: she reads chats, writes and sends files — no separate window or buttons. Sign in via the plugin settings (api_id / api_hash from my.telegram.org). Requires: pip install telethon"
+  },
+  "api_version": 2,
+  "entrypoint": "main.py",
+  "permissions": [
+    "ui",
+    "storage",
+    "network",
+    "chat",
+    "tools",
+    "events"
+  ],
+  "version": "2.0",
+  "mode": "auto",
+  "command": "tg",
+  "command_help": {
+    "uk": "/tg що зробити в Telegram",
+    "ru": "/tg что сделать в Telegram",
+    "en": "/tg what to do in Telegram"
+  }
+}
