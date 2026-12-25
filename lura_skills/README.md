@@ -1,10 +1,10 @@
-# Telegram (керування акаунтом)
+# Telegram (Account Control)
 
-Скіл для Лури: читати чати, відповідати й надсилати файли зі СВОГО акаунта Telegram через офіційний API розробника.
+A skill for Lura: read chats, reply, and send files from YOUR own Telegram account via the official developer API.
 
 1. `pip install telethon`
-2. Зайди на <https://my.telegram.org> → **API development tools** → створи застосунок → скопіюй `api_id` та `api_hash`.
-3. Лура → **Скіли** → дозволь скіл → вкладка **Telegram** → встав `api_id`, `api_hash`, номер телефону → «Надіслати код» → введи код (і пароль 2FA, якщо є) → «Увійти».
+2. Go to <https://my.telegram.org> → **API development tools** → create an app → copy `api_id` and `api_hash`.
+3. Lura → **Skills** → enable the skill → **Telegram** tab → paste `api_id`, `api_hash`, and your phone number → "Send code" → enter the code (and 2FA password, if enabled) → "Sign in".
 
-Ключі й сесія лежать у папці даних скіла (`api.data_dir()`), не в коді. Нікому не віддавай `api_hash` і файл `session`.
-Не розсилай масово й не автоматизуй спам — Telegram може обмежити акаунт. Скіл навмисно пропускає не частіше 1 повідомлення на секунду.
+Keys and the session file are stored in the skill's data directory (`api.data_dir()`), not in the code. Never share your `api_hash` or `session` file with anyone.
+Do not send mass messages or automate spam — Telegram may restrict your account. The skill intentionally rate-limits outgoing messages to at most 1 message per second.
