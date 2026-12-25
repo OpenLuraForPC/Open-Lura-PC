@@ -1,184 +1,182 @@
 # Lura 3.0
 
-Це збірка на основі Lura 2.0 із правками інтерфейсу, музичним плеєром, скілами у чаті та пошуком по старих розмовах. Код основного вікна розташований у `lura-1_1.py`; допоміжні модулі — у `lura_v3/`.
+A build based on Lura 2.0 featuring UI tweaks, a built-in music player, in-chat skills, and search across past conversations. The main window code lives in `lura-1_1.py`, while helper modules are in `lura_v3/`.
 
-## Запуск
+## Getting Started
 
-1. Встановіть Python 3.10 або новіший.
-2. У цій папці виконайте `python -m pip install -r requirements-v3.txt`.
-3. Запустіть `python lura3.py`.
-4. Відкрийте меню правою кнопкою миші для музичного плеєра. Налаштування провайдера, зокрема Google Gemini, доступні через шестерню.
+1. Install Python 3.10 or newer.
+2. From this folder, run `python -m pip install -r requirements-v3.txt`.
+3. Run `python lura3.py`.
+4. Right-click to open the music player menu. Provider settings, including Google Gemini, are available via the gear icon.
 
 ## Google Gemini
 
-У налаштуваннях Лури відкрийте список сервісів API та виберіть Google Gemini.
-Створіть ключ у [Google AI Studio](https://aistudio.google.com/app/apikey),
-вставте його у поле ключа сервісу й виберіть модель у списку. Ключ зберігається
-у сховищі облікових даних системи; його також можна передати через
-`GEMINI_API_KEY` або `GOOGLE_API_KEY`. Той самий ключ доступний наявному Gemini
-провайдеру Лури. Стандартна модель — `gemini-3.8-flash`.
+In Lura's settings, open the API services list and select Google Gemini.
+Create a key in [Google AI Studio](https://aistudio.google.com/app/apikey),
+paste it into the service key field, and pick a model from the list. The key is
+stored in the system credential store; it can also be passed via
+`GEMINI_API_KEY` or `GOOGLE_API_KEY`. The same key is available to Lura's existing
+Gemini provider. The default model is `gemini-3.8-flash`.
 
-## Власні скіли
+## Custom Skills
 
-Кладіть папку скіла в `lura_skills/`. У ній має бути `SKILL.md`, `instructions.md` або `README.md`; за бажанням — `manifest.json` із `id`, `name` та `description`. Введіть `/` у полі чату, звузьте список назвою, натисніть стрілки й Enter або виберіть пункт мишкою. Скріпка → **Вибрати скіл** відкриває той самий список, після вибору слеш лишається в полі перед вашим запитом. У контекст надходять лише інструкції вибраного скіла. Папка `lura_skills/examples/hello_skill/` містить приклад.
+Place a skill folder inside `lura_skills/`. It should contain `SKILL.md`, `instructions.md`, or `README.md`; optionally, a `manifest.json` with `id`, `name`, and `description`. Type `/` in the chat box, filter the list by name, use the arrow keys and Enter, or click an item. Paperclip → **Select skill** opens the same list; after selection, the slash stays in the box ahead of your prompt. Only the selected skill's instructions are injected into context. See `lura_skills/examples/hello_skill/` for an example.
 
-## Музика і керування комп'ютером
+## Music and Computer Control
 
-Плеєр відкривається праворуч і має ту саму ширину та висоту, що й ліва панель. Кнопки намальовані векторно, кольори синхронізовані з емоцією Лури, а переходи між програвачем, плейлистом і пошуком плавні. Додайте локальні аудіофайли кнопкою `+`; обкладинки підтягуються автоматично. Пошук працює через відкриті API Internet Archive без ключа чи реєстрації. До списку можна завантажити лише аудіо з ліцензією Creative Commons або Public Domain; зображення обкладинки додається автоматично. З чату Лура може переглядати локальний плейлист, відтворювати, призупиняти й перемикати треки.
+The player opens on the right with the same width and height as the left panel. Buttons are vector-drawn, colors sync with Lura's emotion, and transitions between player, playlist, and search are smooth. Add local audio files with the `+` button; cover art is fetched automatically. Search uses open Internet Archive APIs with no API key or registration required. Only Creative Commons or Public Domain audio can be added to the list; cover art is attached automatically. From chat, Lura can inspect the local playlist, play, pause, and skip tracks.
 
-Керування ПК стартує тільки після явної команди в чаті, наприклад «почни керувати
-ПК та відкрий…». Поточна модель робить знімок екрана, вибирає одну дію, Лура її
-виконує й знову дивиться на екран. Наступні повідомлення в чаті коригують виконання;
-«зупини керування ПК» завершує цикл. Для хмарної моделі екран надсилається її API.
-Музика відкривається правою кнопкою миші по вікну Лури; обкладинки треків показані у плейлисті. Нинішній драйвер керує спільними
-системними мишкою та клавіатурою; незалежний віртуальний пристрій вводу поки не
-реалізовано. Деталі й межі описані у [V3.0.md](V3.0.md).
+PC control starts only after an explicit command in chat, such as "start controlling the PC and open…". The current model takes a screenshot, picks one action, Lura executes it, and looks at the screen again. Follow-up chat messages steer execution; "stop controlling the PC" ends the loop. For a cloud model, the screen is sent to its API.
+Music opens by right-clicking Lura's window; track covers are shown in the playlist. The current driver controls the shared system mouse and keyboard; an independent virtual input device is not implemented yet. Details and boundaries are documented in [V3.0.md](V3.0.md).
 
-## Пошук у старих розмовах
+## Searching Past Conversations
 
-Модель отримує лише недавню частину активного чату. Коли потрібна давня домовленість чи деталь, вона викликає `search_chat_history`: локальний граф повідомлень знаходить кілька близьких фрагментів і пов’язаних відповідей. Повна історія не додається до кожного запиту.
+The model only receives the recent portion of the active chat. When an older agreement or detail is needed, it calls `search_chat_history`: a local message graph retrieves a few relevant snippets and linked replies. The full history is not attached to every request.
 
-## Керування браузером Chrome
+## Chrome Browser Control
 
-Лура вміє керувати браузером майже повністю — через Chrome DevTools Protocol
-(жодних нових залежностей: WebSocket-клієнт написаний у стандартній бібліотеці).
+Lura can control the browser almost end-to-end via the Chrome DevTools Protocol
+(no new dependencies: the WebSocket client is written using the standard library).
 
-У налаштуваннях з'явилася картка **«Браузер»**: порт відладки, шлях до Chrome,
-окрема папка профілю (твої робочі вкладки не постраждають) і кнопка
-**«Перевірити Chrome»**. Якщо Chrome не запущено, Лура запустить його сама.
+Settings now include a **Browser** card: debugging port, path to Chrome,
+a separate profile folder (your working tabs won't be affected), and a
+**Check Chrome** button. If Chrome isn't running, Lura will launch it.
 
-Інструмент `browser` вміє:
-`open` (відкрити адресу) · `read` (прочитати текст сторінки) · `click` (за CSS-селектором
-або за видимим текстом) · `type` (ввести текст у поле) · `press` (клавіша або комбінація) ·
-`scroll` · `find` (знайти текст і показати координати) · `eval` (виконати JavaScript) ·
-`screenshot` (знімок сторінки — Лура бачить його так само, як скріншот екрана) ·
+The `browser` tool supports:
+`open` (navigate to a URL) · `read` (read page text) · `click` (by CSS selector
+or visible text) · `type` (enter text into a field) · `press` (key or shortcut) ·
+`scroll` · `find` (locate text and return coordinates) · `eval` (run JavaScript) ·
+`screenshot` (page capture — Lura sees it just like a screen shot) ·
 `tabs` · `switch_tab` · `new_tab` · `close_tab` · `back` · `forward` · `reload` · `console`.
 
-Кліки та введення — справжні події миші й клавіатури, тож сайти поводяться
-як із живою людиною. Окремий `browser_start` запускає або підключає Chrome.
+Clicks and typing are real mouse and keyboard events, so sites behave
+as if with a human. A separate `browser_start` launches or attaches to Chrome.
 
-## Модель зору (👁)
+## Vision Model (👁)
 
-У картці **«Модель»** є окремий рядок **«Модель зору (бачить зображення)»**.
+The **Model** card has a dedicated **Vision model (sees images)** row.
 
-* У списку моделей усі моделі, що вміють бачити, позначені знаком **👁** —
-  за ним видно, що модель подивиться на картинку сама.
-* Якщо обрати **окрему модель зору**, відмінну від основної, Лура спершу просить її
-  описати зображення максимально детально, а основна модель працює вже з цим описом.
-* Якщо обрати **ту саму модель** (або залишити «Як основна модель»), запит іде
-  **за один раз** — модель просто дивиться на зображення.
+* In the model list, vision-capable models are marked with **👁** so you can
+  tell at a glance that the model can inspect images directly.
+* If you pick a **separate vision model** different from the primary one, Lura
+  first asks it to describe the image in maximum detail, and the primary model
+  works from that description.
+* If you pick **the same model** (or leave it as "Same as primary model"), the
+  request goes in **a single pass** — the model simply looks at the image.
 
-Якщо обрана основна модель картинок не бачить, Лура підкаже це в чаті.
+If your selected primary model cannot see images, Lura will flag this in chat.
 
-## Швидше й легше
+## Faster and Lighter
 
-Вигляд не змінено — змінено лише кількість роботи:
+The appearance hasn't changed — only the workload:
 
-* вікно оновлюється рідше, коли нічого не рухається (6–7 кадрів/с замість 30);
-* сяйво мордашки малюється лише там, де воно є, а не на всьому вікні;
-* текст бульбашок, перенос рядків і стилі мають кеш — довгий чат відкривається миттєво;
-* чат малюється одразу, а не по одній бульбашці;
-* хована сторінка налаштувань не перемальовується під час зміни емоції.
+* the window redraws less often when nothing is moving (6–7 fps instead of 30);
+* the face glow is rendered only where it exists, not across the entire window;
+* bubble text, line wrapping, and styles are cached — long chats open instantly;
+* the chat renders all at once rather than one bubble at a time;
+* the hidden settings page isn't redrawn when emotions change.
 
-## Голосовий ввід (промовлятися з Лурою)
+## Voice Input (Talking with Lura)
 
-Біля поля вводу є кнопка **мікрофон**. Натискаєш — Лура слухає, ти говориш,
-і **текст з'являється в полі вводу живцем**, як у ChatGPT. Мікрофон
-вимикається тільки тоді, коли натиснеш його вдруге. Поки говориш — можеш
-паралельно друкувати: Лура не затре твій текст, а допише розпізнане поруч.
+Next to the input box is a **microphone** button. Click it — Lura listens, you
+speak, and **text appears live in the input box**, just like in ChatGPT. The mic
+only turns off when you click it a second time. While speaking, you can type at
+the same time: Lura won't overwrite your text, and will append recognized
+speech alongside it.
 
-Коли мікрофон увімкнений, **кнопка світиться** (тим яскравіше, чим голосніше
-звук) і в рядку стану внизу чату видно:
+When the mic is active, **the button glows** (brighter for louder audio), and
+the status bar at the bottom of the chat shows:
 
 ```
-✦ Слухаю… · Whisper large-v3-turbo
+✦ Listening… · Whisper large-v3-turbo
 ```
 
-Якщо мікрофон мовчить (не той пристрій або немає доступу), Лура напише
-«мікрофон мовчить — перевір пристрій» — щоб не чекати на порожнечу.
+If the mic is silent (wrong device or no permission), Lura will print
+"microphone is silent — check device" so you aren't left waiting on nothing.
 
-Щоб це працювало:
+To enable this:
 
 ```
 pip install -r requirements-voice.txt
 ```
 
-Це `numpy`, `sounddevice` (мікрофон) і `faster-whisper` (локальне
-розпізнавання). Для відеокарти NVIDIA на Windows додатково, як у твоєму
-скрипті:
+This installs `numpy`, `sounddevice` (microphone), and `faster-whisper` (local
+speech recognition). For an NVIDIA GPU on Windows, also install (as in your
+script):
 
 ```
 pip install nvidia-cublas-cu12 nvidia-cudnn-cu12
 ```
 
-### Налаштування → розділ «Голос»
+### Settings → "Voice" Section
 
 | | |
 |---|---|
-| **Зараз використовується** | який рушій працює зараз |
-| **Чи озвучувати відповіді** | головний перемикач: Лура говорить відповідь вголос (Fish Audio) |
-| **Перевірити голос** | синтезує тестову фразу й озвучує її — видно, де ламається |
-| **Перевірити мікрофон** | 2 с запису: покаже, чи чуємо звук і який пристрій відкрився |
-| **Перевірити рушій** | перевіряє faster-whisper / API: модель, пристрій, ключ |
-| **Ключ Fish Audio** | `sk-fish-…` — свій ключ Fish Audio (без нього озвучення не працює) |
-| **Розпізнавання** | `Whisper локально` / `API` / `Вимкнено` |
-| **Модель Whisper** | `tiny` · `base` · `small` · `medium` · `large-v3-turbo` · `large-v3`. Якщо моделі немає — **Лура качає її сама**, прогрес видно в рядку стану |
-| **Папка з моделями** | власна тека з уже завантаженою моделлю (необов'язково) |
-| **Пристрій** | автоматично / відеокарта (CUDA) / процесор (CPU) |
-| **Тип обчислень** | автоматично / float16 / int8 / int8_float16 |
-| **Мова розпізнавання** | береться з налаштувань програми: українська / російська / англійська |
-| **Поріг голосу** | `0` — підбирати автоматично за фоновим шумом; кнопка **«Калібрувати»** записує 1,6 с тиші й ставить поріг сама |
-| **Сервіс розпізнавання** (для режиму API) | OpenAI / Groq / Google Gemini / свій сервер, ключ, модель, адреса |
+| **Currently in use** | which engine is active right now |
+| **Read responses aloud** | master toggle: Lura speaks replies out loud (Fish Audio) |
+| **Test voice** | synthesizes a sample phrase and plays it — makes it clear where things break |
+| **Test microphone** | 2 s recording: shows whether audio is heard and which device opened |
+| **Test engine** | checks faster-whisper / API: model, device, key |
+| **Fish Audio key** | `sk-fish-…` — your Fish Audio API key (TTS won't work without it) |
+| **Speech recognition** | `Whisper local` / `API` / `Disabled` |
+| **Whisper model** | `tiny` · `base` · `small` · `medium` · `large-v3-turbo` · `large-v3`. If missing, **Lura downloads it automatically**, with progress shown in the status bar |
+| **Models folder** | custom directory with an already-downloaded model (optional) |
+| **Device** | auto / GPU (CUDA) / CPU |
+| **Compute type** | auto / float16 / int8 / int8_float16 |
+| **Recognition language** | inherited from app settings: Ukrainian / Russian / English |
+| **Voice threshold** | `0` — auto-calibrate from background noise; **Calibrate** records 1.6 s of silence and sets the threshold automatically |
+| **Recognition service** (API mode) | OpenAI / Groq / Google Gemini / custom server, key, model, URL |
 
-Якщо **вимкнути розпізнавання**, кнопка мікрофона в чаті зникає, а поле вводу
-стає ширшим.
+If you **disable speech recognition**, the microphone button in chat disappears
+and the input box becomes wider.
 
-### Лура говорить вголос (Fish Audio)
+### Lura Speaks Out Loud (Fish Audio)
 
-У тому ж розділі — блок озвучення:
+In the same section, there is a text-to-speech block:
 
-* **Чи озвучувати відповіді** — перемикач угорі картки (вимкнено за замовчуванням);
-* **Ключ Fish Audio** — свій ключ (`sk-fish-…`);
-* **Голос (ID)** — **порожнє поле = стандартний голос Fish Audio** (працює одразу).
-  Свої голоси: натисни **«Оновити голоси»** — Лура завантажить список твоїх голосів
-  з fish.audio (`GET /model?self=true`) і покаже їх у списку;
-* **Модель** — `s2.1-pro-free` (безкоштовна), `s2.1-pro`, `s2-pro`, `s3-pro`, `drama-3`;
-* **Адреса сервера** — `https://api.fish.audio/v1/tts`;
-* **Формат звуку** — `MP3` / `WAV` / `Opus`;
-* **Перевірити голос** — кнопка: синтезує «Привіт! Це Лура…» і озвучує.
+* **Read responses aloud** — toggle at the top of the card (off by default);
+* **Fish Audio key** — your key (`sk-fish-…`);
+* **Voice (ID)** — **empty field = default Fish Audio voice** (works out of the
+  box). For your own voices, click **Refresh voices** — Lura fetches your voices
+  from fish.audio (`GET /model?self=true`) and lists them;
+* **Model** — `s2.1-pro-free` (free), `s2.1-pro`, `s2-pro`, `s3-pro`, `drama-3`;
+* **Server URL** — `https://api.fish.audio/v1/tts`;
+* **Audio format** — `MP3` / `WAV` / `Opus`;
+* **Test voice** — button: synthesizes "Привіт! Це Лура…" and plays it.
 
-Якщо сервер поверне помилку, Лура покаже **повний текст** відповіді Fish Audio
-(сервер віддає `{"status": 400, "message": "…"}`) і підкаже, що робити:
+If the server returns an error, Lura shows the **full text** of Fish Audio's
+response (the server returns `{"status": 400, "message": "…"}`) and suggests
+next steps:
 
-| Код | Що це | Що робити |
+| Code | Meaning | What to do |
 |---|---|---|
-| `400` | неправильний `reference_id` або параметри | залиш поле «Голос (ID)» порожнім — працюватиме стандартний голос (Лура спробує це автоматично) |
-| `401` | ключ неправильний | перевір ключ у налаштуваннях |
-| `402` | немає кредиту | обери безкоштовну модель `s2.1-pro-free` |
-| `429` | забагато запитів | зачекай трохи |
+| `400` | invalid `reference_id` or parameters | leave **Voice (ID)** blank to use the default voice (Lura will try this automatically) |
+| `401` | invalid key | check your key in settings |
+| `402` | out of credits | choose the free `s2.1-pro-free` model |
+| `429` | rate limit exceeded | wait a bit |
 
-Коли озвучення увімкнено, Лура промовляє відповідь голосом (код і посилання
-промовляти не буде). Відтворення йде ланцюжком: **Qt Multimedia → ffplay →
-програма системи → winsound**. Щоб перший шлях точно був, додай у
+When TTS is enabled, Lura speaks replies (skipping code blocks and links).
+Playback falls back along a chain: **Qt Multimedia → ffplay → system player →
+winsound**. To make sure the first path is available, add to
 `requirements.txt`:
 
 ```
-pip install --upgrade PyQt6   # QtMultimedia входить у PyQt6; окремого пакета PyQt6-Multimedia не існує
+pip install --upgrade PyQt6   # QtMultimedia is included in PyQt6; there is no separate PyQt6-Multimedia package
 ```
 
-Якщо щось пішло не так — Лура **покаже помилку** в рядку стану й у картці
-«Голос» (більше не мовчить тихо), а всі помилки пишуться в
-`~/.lura/logs/voice.log` — цей файл можна надіслати, щоб розібратися.
+If something goes wrong, Lura **displays the error** in the status bar and on
+the **Voice** card (no silent failures), and all errors are logged to
+`~/.lura/logs/voice.log`, which you can attach when troubleshooting.
 
-**Як зупинити:** починаєш друкувати в чаті — Лура замовкає (і те, що ще
-синтезується, скасовується). Старі голосові файли в папці Лури прибираються
-самі — лишається останніх 10. Журнал помилок теж не росте вічно (до 200 КБ).
+**How to stop:** start typing in chat — Lura stops talking (and any in-flight
+synthesis is canceled). Old voice files in Lura's folder are cleaned up
+automatically, keeping the last 10. The error log is capped as well (up to 200 KB).
 
-## Розділи налаштувань
+## Settings Sections
 
-Налаштувань багато, тож зверху — **список розділів**: Модель, Голос,
-Характер, Поведінка, Вигляд, Браузер, Команди. Назва розділу читається повністю
-(стрілки `‹` `›` перемикають сусідні) — у вузькому вікні 370 px вкладки
-стискалися до «Г...», «Хар...», тож їх замінили на список. Показано лише
-відкритий розділ. Якщо вміст не вміщається у вікно — зʼявляється вертикальна
-прокрутка, тож нічого не обрізається.
+There are many settings, so the top uses a **section picker**: Model, Voice,
+Personality, Behavior, Appearance, Browser, Commands. Section names stay fully
+readable (`‹` and `›` step between adjacent ones) — in a narrow 370 px window,
+tabs used to truncate to "V...", "Per...", so they were replaced with a picker.
+Only the active section is shown. If content overflows the window, a vertical
+scrollbar appears so nothing gets clipped.

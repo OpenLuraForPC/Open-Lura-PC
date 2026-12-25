@@ -1,121 +1,121 @@
-# Плагіни для Лури (API v2)
+# Plugins for Lura (API v2)
 
-Плагін — це папка в `lura_skills/` із `manifest.json` і `main.py`. Лура завантажує його сама, а ти керуєш плагінами в
-**Налаштування → Плагіни** (вимикач, дозволи, налаштування, кнопки, журнал, «Створити шаблон», «Встановити з ZIP»).
+A plugin is a folder in `lura_skills/` with `manifest.json` and `main.py`. Lura loads it automatically, and you manage plugins in
+**Settings → Plugins** (toggle, permissions, settings, buttons, log, "Create template", "Install from ZIP").
 
-> ⚠️ Плагін працює з правами Лури і **не ізольований**. Перед першим запуском Лура показує, які дозволи він просить, і лише
-> після твого «Дозволити» запускає його. Після будь-якої зміни файлів плагіна підтвердження просять знову.
+> ⚠️ A plugin runs with Lura's privileges and is **not sandboxed**. Before the first run, Lura shows which permissions the plugin
+> requests and only starts it after you click "Allow". After any change to the plugin's files, confirmation is asked again.
 
-## 1. Швидкий старт
-Налаштування → Плагіни → **Створити шаблон** → відкриється папка з робочим прикладом. Зміни `main.py`, натисни **Оновити**.
+## 1. Quick start
+Settings → Plugins → **Create template** → a folder with a working example opens. Edit `main.py`, press **Reload**.
 
 ```text
 lura_skills/my-plugin/
-  manifest.json      ← опис і дозволи
-  main.py            ← функція register(api)
-  (будь-які ваші файли, assets/, requirements…)
+  manifest.json      ← description and permissions
+  main.py            ← the register(api) function
+  (any files of yours, assets/, requirements…)
 ```
 
 ## 2. manifest.json
 ```json
 {
   "id": "my-plugin",
-  "name": {"uk": "Мій плагін", "ru": "Мой плагин", "en": "My plugin"},
-  "description": {"uk": "Що робить", "ru": "Что делает", "en": "What it does"},
-  "version": "1.0", "author": "Ти",
+  "name": {"uk": "My plugin", "ru": "My plugin", "en": "My plugin"},
+  "description": {"uk": "What it does", "ru": "What it does", "en": "What it does"},
+  "version": "1.0", "author": "You",
   "api_version": 2, "entrypoint": "main.py",
   "permissions": ["ui", "tools", "chat", "storage", "network", "events", "screen", "model", "files"]
 }
 ```
-Папка без `entrypoint` (.py) — це не плагін, а «промпт-скіл» (текстові інструкції для `/`-меню чату).
+A folder without an `entrypoint` (.py) is not a plugin but a "prompt skill" (text instructions for the chat `/`-menu).
 
-### Дозволи
-| Дозвіл | Що відкриває |
+### Permissions
+| Permission | What it unlocks |
 |---|---|
-| `ui` | панелі, налаштування, команди, дії, гарячі клавіші, ноди |
-| `storage` | `api.data_dir()` — власна тека даних |
+| `ui` | panels, settings, commands, actions, hotkeys, nodes |
+| `storage` | `api.data_dir()` — its own data folder |
 | `network` | `api.http_json`, `api.http_bytes` |
-| `tools` | `api.add_tool` — інструменти для ШІ |
+| `tools` | `api.add_tool` — tools for the AI |
 | `events` | `api.on(...)`, `api.every(...)` |
 | `chat` | `api.say / ask / speak / show_image / show_file / notify / emotion` |
 | `screen` | `api.screenshot()` |
-| `model` | `api.complete()` — запит до моделі Лури |
-| `files` | зарезервовано для доступу до файлів користувача |
+| `model` | `api.complete()` — request to Lura's model |
+| `files` | reserved for access to the user's files |
 
-Метод без оголошеного дозволу кидає `PermissionError` — плагін покаже помилку в картці.
+Calling a method without the declared permission raises `PermissionError` — the plugin shows the error in its card.
 
-## 3. Що можна зробити (`api`)
+## 3. What you can do (`api`)
 
-### Інструмент для ШІ — найпотужніше
-Модель сама вирішує, коли його викликати. Лура НЕ пише код — вона заповнює аргументи.
+### A tool for the AI — the most powerful option
+The model decides on its own when to call it. Lura does NOT write code — she fills in the arguments.
 ```python
 def register(api):
     def weather(city, days=1):
         data = api.http_json(f"https://wttr.in/{city}?format=j1")
         return f"{city}: {data['current_condition'][0]['temp_C']}°C"
-    api.add_tool("weather", "Дізнатись погоду. Викликай, коли просять погоду.",
-                 {"city": {"type": "string", "description": "місто"},
-                  "days": {"type": "number", "description": "днів, типово 1"},
+    api.add_tool("weather", "Get the weather. Call it when the user asks for the weather.",
+                 {"city": {"type": "string", "description": "city"},
+                  "days": {"type": "number", "description": "days, default 1"},
                   "_required": ["city"]}, weather)
 ```
-Інструменти виконуються у **фоновому потоці**; віджетів не чіпайте — використовуйте `api.ui(fn)`.
-Опис можна змінити пізніше: `api.update_tool_description(name, text)`.
+Tools run in a **background thread**; don't touch widgets — use `api.ui(fn)`.
+The description can be changed later: `api.update_tool_description(name, text)`.
 
-### Налаштування плагіна (Налаштування → Плагіни → «Налаштування»)
+### Plugin settings (Settings → Plugins → "Settings")
 ```python
 api.add_settings([
-    {"key": "token", "type": "password", "label": {"uk": "Токен", "en": "Token"}},
-    {"key": "mode", "type": "choice", "label": "Режим", "default": "a", "choices": [("a", "Режим A"), ("b", "Режим B")]},
-    {"key": "loud", "type": "bool", "label": "Гучно", "default": False},
-    {"key": "folder", "type": "path", "label": "Папка"},
-    {"type": "button", "label": "Перевірити", "action": lambda: api.notify("ок")},
-    {"type": "info", "label": "Просто текст-підказка"},
+    {"key": "token", "type": "password", "label": {"uk": "Token", "en": "Token"}},
+    {"key": "mode", "type": "choice", "label": "Mode", "default": "a", "choices": [("a", "Mode A"), ("b", "Mode B")]},
+    {"key": "loud", "type": "bool", "label": "Loud", "default": False},
+    {"key": "folder", "type": "path", "label": "Folder"},
+    {"type": "button", "label": "Check", "action": lambda: api.notify("ok")},
+    {"type": "info", "label": "Just a hint text"},
 ])
-value = api.config.get("token")         # у будь-який момент
-api.config.set("counter", 5)            # зберігається сама
+value = api.config.get("token")         # at any moment
+api.config.set("counter", 5)            # persisted automatically
 api.config.on_change(lambda key, value: ...)
 ```
-Типи: `bool · text · password · number · choice · path · button · info`. Потрібен свій вигляд — передай `factory(parent) -> QWidget`.
+Types: `bool · text · password · number · choice · path · button · info`. Need a custom look — pass `factory(parent) -> QWidget`.
 
-### Вікна, дії, команди, клавіші, ноди
+### Windows, actions, commands, hotkeys, nodes
 ```python
-api.add_panel("window", "Мій плагін", lambda parent: MyWidget(parent))      # PyQt6-віджет у власному вікні
-api.add_panel("right", "Мій плагін", lambda parent: MyWidget(parent))    # панель збоку поверх чату ("left" — зліва);
-                                                                       # у режимі «Вікно». В плаваючому режимі відкривається окремим вікном
-api.add_action("Зробити щось", callback)                                     # кнопка в картці плагіна + у списку гарячих клавіш
-api.add_command("roll", lambda args: f"Випало {random.randint(1, 6)}", "кубик")   # /roll у чаті, без моделі
-api.add_hotkey_action("go", "Моя дія", callback)                             # з'явиться у «+ Додати гарячу клавішу»
-api.add_node("double", {"uk": "Подвоїти"}, [{"key": "n", "kind": "number", "default": 2, "label": "n"}],
-             lambda ctx, data: {"result": data["n"] * 2})                    # нода для шаблонів; повернений dict йде в змінні
+api.add_panel("window", "My plugin", lambda parent: MyWidget(parent))      # PyQt6 widget in its own window
+api.add_panel("right", "My plugin", lambda parent: MyWidget(parent))    # side panel over the chat ("left" — on the left);
+                                                                       # in "Window" mode. In floating mode it opens as a separate window
+api.add_action("Do something", callback)                                     # button in the plugin card + in the hotkey list
+api.add_command("roll", lambda args: f"Rolled {random.randint(1, 6)}", "dice")   # /roll in chat, without the model
+api.add_hotkey_action("go", "My action", callback)                             # appears in "+ Add hotkey"
+api.add_node("double", {"en": "Double"}, [{"key": "n", "kind": "number", "default": 2, "label": "n"}],
+             lambda ctx, data: {"result": data["n"] * 2})                    # node for templates; the returned dict goes to variables
 ```
 
-### Події (`events`)
+### Events (`events`)
 `api.on("message", fn(text))` · `"reply"(text)` · `"startup"` · `"shutdown"` · `"emotion"(name)` · `"theme"(name)`;
-`api.every(60, fn)` — кожні 60 с. Усе — у GUI-потоці.
+`api.every(60, fn)` — every 60 s. Everything runs in the GUI thread.
 
-### Чат і Лура (`chat`, `screen`, `model`)
-`api.say(text, voice=False)` · `api.ask(text)` (від імені користувача) · `api.speak(text)` · `api.show_image(path, caption)` ·
-`api.show_file(path)` · `api.notify(text)` · `api.emotion("happy", 3)` · `api.screenshot()` → шлях · `api.complete(prompt, system)` → текст (блокує; з інструмента/потоку).
+### Chat and Lura (`chat`, `screen`, `model`)
+`api.say(text, voice=False)` · `api.ask(text)` (as the user) · `api.speak(text)` · `api.show_image(path, caption)` ·
+`api.show_file(path)` · `api.notify(text)` · `api.emotion("happy", 3)` · `api.screenshot()` → path · `api.complete(prompt, system)` → text (blocking; from a tool/thread).
 
-### Мережа, дані
-`api.http_json(url, data=None, headers=None)` · `api.http_bytes(url)` · `api.data_dir()` · `api.language` · `api.t({"uk": "…", "en": "…"})` · `api.log(...)` (журнал у картці).
+### Network, data
+`api.http_json(url, data=None, headers=None)` · `api.http_bytes(url)` · `api.data_dir()` · `api.language` · `api.t({"uk": "…", "en": "…"})` · `api.log(...)` (log in the card).
 
-### Життєвий цикл
-`register(api)` викликається при вмиканні; необов'язкова `unregister()` — при вимиканні/оновленні (всі інструменти, ноди, таймери знімаються автоматично).
+### Lifecycle
+`register(api)` is called on enable; optional `unregister()` — on disable/reload (all tools, nodes, timers are removed automatically).
 
-## 4. Приклади в цьому репозиторії
-* `lura_skills/image-generation` — Лура сама малює: API (OpenAI-сумісне) або ComfyUI; для ComfyUI промт англійською.
-* `lura_skills/telegram-control` — керування акаунтом Telegram (Telethon); не підключається при старті Лури.
+## 4. Examples in this repository
+* `lura_skills/image-generation` — Lura draws pictures herself: API (OpenAI-compatible) or ComfyUI; for ComfyUI the prompt is in English.
+* `lura_skills/telegram-control` — controlling a Telegram account (Telethon); does not connect at Lura's startup.
 
-## 5. Поради
-* Довгі дії — у `threading.Thread`; у GUI повертайтесь через `api.ui(...)`.
-* Не зберігайте секрети в коді — `api.add_settings` + `api.config`.
-* Установка з ZIP: архів із ОДНІЄЮ кореневою текою, у ній `manifest.json`.
-* Усі тексти робіть словниками `{"uk","ru","en"}`.
+## 5. Tips
+* Long operations — in `threading.Thread`; return to the GUI via `api.ui(...)`.
+* Don't store secrets in code — use `api.add_settings` + `api.config`.
+* Install from ZIP: an archive with ONE root folder containing `manifest.json`.
+* Make all texts dictionaries `{"uk","ru","en"}`.
 
-## Режим плагіна: автоматичний чи за командою
+## Plugin mode: automatic or on command
 
-У `manifest.json` автор вказує, як працюють інструменти плагіна (`api.add_tool`):
+In `manifest.json` the author specifies how the plugin's tools (`api.add_tool`) work:
 
 ```json
 {
@@ -125,8 +125,8 @@ api.add_node("double", {"uk": "Подвоїти"}, [{"key": "n", "kind": "number
 }
 ```
 
-* `mode`: `"auto"` — інструменти доступні Лурі одразу й завжди; `"manual"` — лише коли користувач викличе плагін командою в чаті (на один хід).
-* `command` — команда виклику без `/`. Користувач пише `/image кіт на місяці`; команда підсвічується кольором емоції Лури, з'являється в підказках після `/`.
-* `command_help` — підказка, як викликати (рядок або `{uk, ru, en}`); показується в налаштуваннях плагіна.
-* Користувач може змінити режим у **Налаштування → Плагіни → картка плагіна → «Режим інструментів»**. Його вибір має пріоритет над `mode` автора; поруч показано, що радив автор.
-* Якщо в плагіна є і `add_command` з тією самою назвою, спрацьовує саме ця команда (без моделі).
+* `mode`: `"auto"` — the tools are available to Lura immediately and always; `"manual"` — only when the user invokes the plugin with a chat command (for one turn).
+* `command` — the invocation command without `/`. The user types `/image a cat on the moon`; the command is highlighted with Lura's emotion color and appears in the suggestions after `/`.
+* `command_help` — a hint on how to invoke (a string or `{uk, ru, en}`); shown in the plugin's settings.
+* The user can change the mode in **Settings → Plugins → plugin card → "Tool mode"**. Their choice takes priority over the author's `mode`; the author's recommendation is shown next to it.
+* If the plugin also has an `add_command` with the same name, that command takes precedence (no model involved).

@@ -1,25 +1,25 @@
-# Структура Лури
+# Lura Architecture
 
 ```
-lura-1_1.py            головне вікно, чат, налаштування, оркестрація (монолітний «клей»)
-lura_nodes.py          редактор нод і виконавець шаблонів (+ реєстр нод від плагінів)
-openlura-engine/       мордашка (SVG/JS у Chromium); face.js — фізика й анімації
+lura-1_1.py            main window, chat, settings, orchestration (monolithic "glue")
+lura_nodes.py          node editor and template executor (+ node registry from plugins)
+openlura-engine/       the face (SVG/JS in Chromium); face.js — physics and animation
 lura_v3/
-  voice.py             голос: VAD, Whisper/API-розпізнавання, Fish Audio, пояснення помилок
-  voice_commands.py    прості команди (DTW) + вікно запису
-  lipsync.py           губи за огинаючою справжнього звуку
-  agent_view.py        режим «Агент»: Markdown, блоки коду, кнопка «Копіювати»
-  calculator.py        точний безпечний калькулятор (+ sympy)
-  hotkeys.py           гарячі клавіші (в вікні й глобальні у Windows)
-  media_control.py     керування зовнішніми плеєрами, стрімінгові сервіси
-  music.py             плеєр Лури
-  plugins.py           ПЛАГІНИ (API v2): хост, дозволи, інструменти, команди, ноди, події
-  extensions.py, studio.py   окрема програма Lura Studio (API v1)
-lura_skills/           плагіни (Python) і «промпт-скіли» (тексти для /-меню)
+  voice.py             voice: VAD, Whisper/API recognition, Fish Audio, error explanations
+  voice_commands.py    simple commands (DTW) + recording window
+  lipsync.py           lips driven by the envelope of real audio
+  agent_view.py        "Agent" mode: Markdown, code blocks, "Copy" button
+  calculator.py        precise safe calculator (+ sympy)
+  hotkeys.py           hotkeys (in-window and global on Windows)
+  media_control.py     control of external players, streaming services
+  music.py             Lura's own player
+  plugins.py           PLUGINS (API v2): host, permissions, tools, commands, nodes, events
+  extensions.py, studio.py   separate Lura Studio application (API v1)
+lura_skills/           plugins (Python) and "prompt skills" (texts for the /-menu)
 ```
-Правила: нова самостійна функція — окремий модуль у `lura_v3/` (без залежності від `lura-1_1.py`);
-розширення для користувачів — плагін, а не правка ядра; GUI з потоків — лише через `Bridge.post()`.
+Rules: a new self-contained feature goes into its own module in `lura_v3/` (without depending on `lura-1_1.py`);
+user-facing extensions are plugins, not core edits; GUI from threads — only via `Bridge.post()`.
 
-## Винесено з монолітного lura-1_1.py
-- `lura_v3/ui_translations.py` — словники перекладів інтерфейсу (`TRANSLATIONS`, `TRANSLATIONS_LATE`); у `lura-1_1.py` лишається лише `T()`. Нові рядки додавай туди.
-- Повне розбиття `Lura`/`Tools`/`SettingsPage` лишається на потім: вони спираються на десятки глобальних імен (`TH`, `LANG`, `cfg`).
+## Extracted from the monolithic lura-1_1.py
+- `lura_v3/ui_translations.py` — interface translation dictionaries (`TRANSLATIONS`, `TRANSLATIONS_LATE`); only `T()` remains in `lura-1_1.py`. Add new strings there.
+- The full split of `Lura`/`Tools`/`SettingsPage` is left for later: they rely on dozens of global names (`TH`, `LANG`, `cfg`).
